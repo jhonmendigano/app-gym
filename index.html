@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Fierro">
 <title>Fierro</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#24272C;--s3:#33373D;--line:#2C3036;--tx:#F4F5F2;--mu:#9BA1A8;--lime:#C8F135;--lav:#B9A6F5;--warn:#FFB36B;--hd:'Space Grotesk',system-ui,sans-serif}
@@ -66,7 +66,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;f
 <div id="app"></div>
 <div id="layer"></div>
 <script>
-const B = 'img/';
+const B = '';
 const CAT = {
 sentadilla: { name: 'Sentadilla con barra', group: 'Pierna', img: B + 'sentadilla.svg', muscles: ['Cuádriceps', 'Glúteo', 'Core'], rest: '90 s', cues: ['Barra sobre los trapecios, pies al ancho de los hombros.', 'Baja como si te sentaras, rodillas en línea con la punta de los pies.', 'Sube empujando el piso con todo el pie, pecho arriba.'] },
 prensa: { name: 'Prensa de pierna', group: 'Pierna', img: B + 'prensa.svg', muscles: ['Cuádriceps', 'Glúteo'], rest: '90 s', cues: ['Espalda y cadera pegadas al respaldo.', 'Baja hasta que las rodillas formen 90°.', 'Empuja sin bloquear las rodillas arriba.'] },
@@ -378,7 +378,7 @@ document.addEventListener('click', async (e) => {
       const perm = await Notification.requestPermission();
       if (perm !== 'granted') { toast('No diste permiso de notificaciones.'); break; }
       const reg = await navigator.serviceWorker.ready, m = msgs(wdOf(today()));
-      reg.showNotification(m[0], { body: m[1], icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' }); break;
+      reg.showNotification(m[0], { body: m[1], icon: 'icon-192.png', badge: 'icon-192.png' }); break;
     }
     case 'export': {
       const blob = new Blob([JSON.stringify(S)], { type: 'application/json' }), a = document.createElement('a');
