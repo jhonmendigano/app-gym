@@ -1,5 +1,5 @@
-const CACHE = 'fierro-v2';
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "abdomen_v.svg", "abdominales.svg", "abductor.svg", "curl.svg", "curl_femoral.svg", "curl_muneca.svg", "dominadas.svg", "elevacion_piernas.svg", "encogimientos.svg", "extension.svg", "face_pull.svg", "flexiones.svg", "fondos.svg", "giro_ruso.svg", "hip_thrust.svg", "hiperextension.svg", "inclinacion_lateral.svg", "jalon.svg", "laterales.svg", "pantorrilla.svg", "patada_polea.svg", "plancha.svg", "prensa.svg", "press_banca.svg", "press_inclinado.svg", "press_militar.svg", "remo.svg", "rumano.svg", "sentadilla.svg", "triceps_polea.svg", "trotar.svg", "zancada.svg"];
+const CACHE = 'fierro-v3';
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
